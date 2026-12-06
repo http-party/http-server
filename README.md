@@ -54,6 +54,15 @@ with the provided Dockerfile.
 
 *Now you can visit http://localhost:8080 to view your server*
 
+By default, the server listens on all network interfaces. To preview files only
+on this computer, bind to the IPv4 loopback address:
+
+```sh
+http-server -a 127.0.0.1
+```
+
+Then open http://127.0.0.1:8080.
+
 **Note:** Caching is on by default. Add `-c-1` as an option to disable caching.
 
 ## Available Options:
@@ -61,7 +70,7 @@ with the provided Dockerfile.
 | Command         | 	Description         | Defaults  |
 | -------------  |-------------|-------------|
 |`-p` or `--port` |Port to use. Use `-p 0` to look for an open port, starting at 8080. It will also read from `process.env.PORT`. |8080 |
-|`-a`   |Address to use |0.0.0.0|
+|`-a`   |Address to listen on | `::` (all interfaces) |
 |`--base-dir` | Base path to serve files from | `/` |
 |`-d`     |Show directory listings |`true` |
 |`-dir-overrides-404` | Whether `-d` should override magic `404.html` | `false`
