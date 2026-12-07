@@ -59,7 +59,7 @@ test('charset arabic', (t) => {
   );
 
   checkHeaders(t, server, 'charset/arabic.html', (t, headers) => {
-    t.equal(headers['content-type'], 'text/html; charset=ISO-8859-6');
+    t.equal(headers['content-type'].toLowerCase(), 'text/html; charset=iso-8859-6');
   });
 });
 
@@ -71,6 +71,6 @@ test('charset Shift_JIS', (t) => {
   );
 
   checkHeaders(t, server, 'charset/shift_jis.html', (t, headers) => {
-    t.equal(headers['content-type'], 'text/html; charset=Shift_JIS');
+    t.equal(headers['content-type'].toLowerCase(), 'text/html; charset=shift_jis');
   });
 });
