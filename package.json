@@ -29,7 +29,7 @@
   ],
   "man": "./doc/http-server.1",
   "engines": {
-    "node": ">=16.20.2"
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
   },
   "contributors": [
     {
@@ -93,7 +93,7 @@
     "chalk": "^4.1.2",
     "corser": "^2.0.1",
     "he": "^1.2.0",
-    "html-encoding-sniffer": "^3.0.0",
+    "html-encoding-sniffer": "^5.0.0",
     "http-proxy": "^1.18.1",
     "mime": "^1.6.0",
     "minimatch": "^10.1.1",
