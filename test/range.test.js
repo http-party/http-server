@@ -143,6 +143,43 @@ test('partial range', (t) => {
   });
 });
 
+test('suffix range', (t) => {
+  t.plan(4);
+  const server = http.createServer(ecstatic(`${__dirname}/public/subdir`));
+  t.on('end', () => { server.close(); });
+
+  server.listen(0, () => {
+    const port = server.address().port;
+    request.get({
+      uri: `http://localhost:${port}/e.html`,
+      headers: { range: 'bytes=-3' },
+    }, (err, res, body) => {
+      t.error(err);
+      t.equal(res.statusCode, 206, 'partial content status code');
+      t.equal(eol.lf(body), 'b>\n');
+      t.equal(res.headers['content-range'], 'bytes 8-10/11');
+    });
+  });
+});
+
+test('suffix range longer than file', (t) => {
+  t.plan(3);
+  const server = http.createServer(ecstatic(`${__dirname}/public/subdir`));
+  t.on('end', () => { server.close(); });
+
+  server.listen(0, () => {
+    const port = server.address().port;
+    request.get({
+      uri: `http://localhost:${port}/e.html`,
+      headers: { range: 'bytes=-500' },
+    }, (err, res, body) => {
+      t.error(err);
+      t.equal(res.statusCode, 206, 'partial content status code');
+      t.equal(body, '<b>e!!</b>\n');
+    });
+  });
+});
+
 test('include last-modified, etag and cache-control headers', (t) => {
   t.plan(4);
   const server = http.createServer(ecstatic(`${__dirname}/public/subdir`));
